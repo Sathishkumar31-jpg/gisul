@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Similarity Finder - SQAIP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-mode">
+    <div class="stars"></div>
+
+    <div class="layout-wrapper">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar glassmorphic">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="brand">
+                    <i class="fas fa-brain"></i>
+                    <span>SQAIP</span>
+                </a>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="nav flex-column">
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="questions.html" class="nav-link">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Questions</span>
+                </a>
+                <a href="similarity.html" class="nav-link active">
+                    <i class="fas fa-search"></i>
+                    <span>Similarity Finder</span>
+                </a>
+                <a href="autotag.html" class="nav-link">
+                    <i class="fas fa-tags"></i>
+                    <span>Auto Tagging</span>
+                </a>
+                <a href="graph.html" class="nav-link">
+                    <i class="fas fa-network-wired"></i>
+                    <span>Knowledge Graph</span>
+                </a>
+                <a href="analytics.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="profile.html" class="nav-link">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Profile</span>
+                </a>
+                <hr class="my-3">
+                <a href="#" class="nav-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle">
+                    <button id="themeToggleSidebar" class="btn btn-sm btn-theme-toggle w-100">
+                        <i class="fas fa-moon"></i> Dark Mode
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="topbar glassmorphic">
+                <button class="btn btn-sm" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="topbar-search">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" class="form-control" placeholder="Search...">
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <button class="btn btn-icon dropdown-toggle" id="userMenuBtn">
+                            <i class="fas fa-user-circle"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end" id="userDropdown">
+                            <a class="dropdown-item" href="profile.html">
+                                <i class="fas fa-user"></i> Profile
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                            <hr class="dropdown-divider">
+                            <a class="dropdown-item" href="#" id="logoutLink">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Content -->
+            <div class="page-content p-4">
+                <!-- Page Header -->
+                <div class="page-header mb-5">
+                    <div>
+                        <h1 class="page-title">Similarity Finder</h1>
+                        <p class="page-subtitle">Find similar and duplicate questions using semantic analysis</p>
+                    </div>
+                </div>
+
+                <!-- Input Section -->
+                <div class="glassmorphic p-4 mb-4">
+                    <h5 class="mb-4">Enter Question Text</h5>
+                    <form id="similarityForm">
+                        <div class="mb-4">
+                            <textarea class="form-control" id="searchQuery" name="searchQuery" 
+                                      placeholder="Enter or paste a question to find similar questions..." rows="5" required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Similarity Threshold (%)</label>
+                                <input type="range" class="form-range" id="threshold" name="threshold" 
+                                       min="0" max="100" value="70">
+                                <small class="text-light">Current: <span id="thresholdValue">70</span>%</small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Max Results</label>
+                                <select class="form-select" id="maxResults" name="maxResults">
+                                    <option>5</option>
+                                    <option selected>10</option>
+                                    <option>15</option>
+                                    <option>20</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary-glass">
+                            <i class="fas fa-search"></i> Find Similar Questions
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsSection" style="display: none;">
+                    <div class="glassmorphic p-4">
+                        <h5 class="mb-4">
+                            <i class="fas fa-check-circle"></i> Similar Questions Found
+                            <span class="badge bg-primary ms-2" id="resultCount">0</span>
+                        </h5>
+
+                        <div id="similarityResults"></div>
+
+                        <!-- Pagination -->
+                        <nav class="mt-4">
+                            <ul class="pagination justify-content-center" id="pagination">
+                                <!-- Pagination buttons will be added here -->
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- No Results Message -->
+                <div id="noResults" class="alert alert-info glassmorphic" style="display: none;">
+                    <i class="fas fa-info-circle"></i> No similar questions found. Enter a question and search again.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Similar Question Details Modal -->
+    <div class="modal fade" id="similarityModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content glassmorphic">
+                <div class="modal-header">
+                    <h5 class="modal-title">Question Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalContent">
+                    <!-- Content will be added here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="questions.html" class="btn btn-primary-glass">View All Questions</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toastNotification" class="toast" role="alert">
+            <div class="toast-header">
+                <strong class="me-auto" id="toastTitle">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Your message here
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay d-none">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/similarity.js"></script>
+</body>
+</html>
